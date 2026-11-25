@@ -25,7 +25,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional
 
-from bpllm.config import PROJECT_ROOT
+from bpllm.config import PROCESSED_DIR
 from bpllm.parsing import PROCESS_NAMES
 
 BPMN_NS = "http://www.omg.org/spec/BPMN/20100524/MODEL"
@@ -44,7 +44,6 @@ EVENT_TAGS = {
 }
 NODE_TAGS = TASK_TAGS | GATEWAY_TAGS | EVENT_TAGS
 
-PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 CHUNKS_FILE = PROCESSED_DIR / "bpmn_chunks.jsonl"
 ENRICHED_CHUNKS_FILE = PROCESSED_DIR / "bpmn_chunks_enriched.jsonl"
 
@@ -141,7 +140,7 @@ class BPMNSpecificChunker:
               "node_kind": _node_kind(tag),
               "node_name": (el.get("name") or "").strip(),
               "chunk_index": len(chunks),
-              "chunking": "bpmn_enriched" if self.enrich else "bpmn_specific",
+              "chunking": "enriched" if self.enrich else "specific",
           },
       })
     return chunks
